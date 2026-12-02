@@ -1,0 +1,18 @@
+{
+  "name": "مسار نجوم الصلاة - مدرسة القبس",
+  "short_name": "نجوم الصلاة",
+  "description": "مسار أسبوعي لتشجيع طلبة مدرسة القبس (١-٤) على الصلاة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#bce6ff",
+  "theme_color": "#38bdf8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -18,6 +18,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#38bdf8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="نجوم الصلاة">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <style>
         body {
@@ -307,6 +312,11 @@
                 </button>
 
                 <!-- يسار: زر الإعدادات السماوي -->
+                <button id="installAppBtn" type="button" onclick="installApp()" title="تثبيت التطبيق على الهاتف"
+                    class="print-hide hidden cartoon-btn shrink-0 w-8 h-8 bg-emerald-500 border-2 border-emerald-700 text-white rounded-full text-sm flex items-center justify-center">
+                    <span>📲</span>
+                </button>
+
                 <button type="button" onclick="openModal('printOptionsModal')" title="طباعة الصفحة"
                     class="print-hide cartoon-btn shrink-0 w-8 h-8 bg-white/90 hover:bg-white border-2 border-sky-300 rounded-full text-base flex items-center justify-center">
                     <span>🖨️</span>
@@ -485,7 +495,7 @@
                         <span>🎁</span>
                         <span>تعديل المكافآت</span>
                     </button>
-                    <button type="button" onclick="closeModal('settingsModal'); openInstallHelp();" class="cartoon-btn bg-sky-100 text-sky-900 py-2 px-3 rounded-xl border border-sky-300 text-xs font-black flex items-center justify-center gap-1">
+                    <button type="button" onclick="closeModal('settingsModal'); installApp();" class="cartoon-btn bg-sky-100 text-sky-900 py-2 px-3 rounded-xl border border-sky-300 text-xs font-black flex items-center justify-center gap-1">
                         <span>📱</span>
                         <span>تثبيت على الهاتف</span>
                     </button>
@@ -2122,6 +2132,41 @@
 
         function openInstallHelp() {
             openModal('installHelpModal');
+        }
+
+        // ================= تثبيت التطبيق كأيقونة على الهاتف =================
+        let deferredInstallPrompt = null;
+        const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('installAppBtn');
+            if (btn && !isStandalone()) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const btn = document.getElementById('installAppBtn');
+            if (btn) { btn.classList.add('hidden'); btn.classList.remove('flex'); }
+        });
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                try { await deferredInstallPrompt.userChoice; } catch (e) {}
+                deferredInstallPrompt = null;
+                const btn = document.getElementById('installAppBtn');
+                if (btn) { btn.classList.add('hidden'); btn.classList.remove('flex'); }
+            } else {
+                openInstallHelp();
+            }
+        }
+
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
         }
 
         function openLeaderboardModal() {
