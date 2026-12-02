@@ -23,8 +23,8 @@
         body {
             font-family: 'Cairo', 'Tajawal', sans-serif;
             /* تدرج سماوي حالم مستوحى من الصورة المرفقة */
-            background: linear-gradient(180deg, #8fd3f4 0%, #bce6ff 25%, #d8f1ff 62%, #a3e635 82%, #1e293b 100%);
-            min-height: 100vh;
+            background: #bce6ff;
+            margin: 0;
             overflow-x: hidden;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -144,6 +144,14 @@
             100% { transform: scale(1) rotate(0deg); }
         }
 
+        /* حجم النجوم يتكيّف مع ارتفاع الشاشة لتظهر الصفحة كاملة بلا تمرير */
+        :root { --star: clamp(30px, calc((100vh - 330px) / 7 - 8px), 52px); }
+        @supports (height: 100dvh) {
+            :root { --star: clamp(30px, calc((100dvh - 330px) / 7 - 8px), 52px); }
+            #mainPageContent { min-height: 100dvh !important; }
+        }
+        .star-box { width: var(--star); height: var(--star); }
+
         .star-colored {
             animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
@@ -209,7 +217,7 @@
             /* 3) طباعة الورقة الفارغة للتلوين باليد */
             body.printing-sheet > *:not(#paperSheet) { display: none !important; }
             body.printing-sheet { background: #ffffff !important; min-height: auto !important; }
-            body.printing-sheet #paperSheet { position: static !important; left: auto !important; width: 100% !important; }
+            body.printing-sheet #paperSheet { display: block !important; position: static !important; left: auto !important; width: 100% !important; }
 
             /* 2) طباعة صفحة المسار كاملة */
             body.printing-page [id$="Modal"] { display: none !important; }
@@ -222,10 +230,10 @@
         }
     </style>
 </head>
-<body class="pb-1.5 relative">
+<body class="relative">
 
     <!-- خلفية كرتونية سماوية خيالية مطابقة للصورة: قوس سماوي متلألئ في الأعلى، وتلال خضراء وقصر إسلامي في الأسفل -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" style="background: linear-gradient(180deg, #8fd3f4 0%, #bce6ff 25%, #d8f1ff 62%, #a3e635 82%, #1e293b 100%);">
         <!-- القوس السماوي المتلألئ في أعلى الشاشة -->
         <svg class="absolute top-0 left-0 right-0 w-full h-44" viewBox="0 0 400 160" preserveAspectRatio="none">
             <defs>
@@ -409,7 +417,7 @@
     </div>
 
     <!-- ورقة المسار للطباعة الورقية (تلوين باليد) -->
-    <div id="paperSheet" style="position:fixed; left:-9999px; top:0; width:794px; background:#ffffff; direction:rtl; font-family:'Cairo','Tajawal',sans-serif;"></div>
+    <div id="paperSheet" style="display:none; position:fixed; left:-9999px; top:0; width:794px; background:#ffffff; direction:rtl; font-family:'Cairo','Tajawal',sans-serif;"></div>
 
     <!-- ================= النوافذ المنبثقة (Modals) ================= -->
 
@@ -1442,7 +1450,7 @@
             const fill = isColored ? (isMosque ? '#fbbf24' : '#fde047') : 'url(#pearlStarGrad)';
             const stroke = isColored ? '#b45309' : '#d6c3a5';
             return `
-                <div class="relative w-12 h-12 sm:w-[52px] sm:h-[52px] flex items-center justify-center">
+                <div class="star-box relative flex items-center justify-center">
                     <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible drop-shadow-[0_2px_3px_rgba(0,0,0,0.12)] transition-transform duration-200 ${isColored ? 'star-colored' : ''} ${isMosque ? 'star-mosque-glow' : ''}">
                         <defs>
                             <radialGradient id="pearlStarGrad" cx="40%" cy="35%" r="65%">
