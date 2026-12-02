@@ -180,17 +180,15 @@
             animation: mosqueGlow 2s infinite ease-in-out;
         }
 
-        /* ===== الطباعة ===== */
-        @page { size: A4 portrait; margin: 8mm; }
+        /* تنسيق خاص للطباعة بحيث تُطبع الشهادة فقط بشكل أنيق */
         @media print {
-            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            .no-print { display: none !important; }
-
-            /* 1) طباعة الشهادة فقط */
-            body:not(.printing-page):not(.printing-sheet) * { visibility: hidden; }
-            body:not(.printing-page):not(.printing-sheet) #certificateModal,
-            body:not(.printing-page):not(.printing-sheet) #certificateModal * { visibility: visible; }
-            body:not(.printing-page) #certificateModal {
+            body * {
+                visibility: hidden;
+            }
+            #certificateModal, #certificateModal * {
+                visibility: visible;
+            }
+            #certificateModal {
                 position: fixed;
                 inset: 0;
                 background: white !important;
@@ -199,26 +197,17 @@
                 justify-content: center;
                 padding: 0;
             }
-            body:not(.printing-page) #certificateCard {
+            #certificateCard {
                 box-shadow: none !important;
                 border: 6px double #f59e0b !important;
                 max-width: 100% !important;
                 width: 90% !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
-
-            /* 3) طباعة الورقة الفارغة للتلوين باليد */
-            body.printing-sheet > *:not(#paperSheet) { display: none !important; }
-            body.printing-sheet { background: #ffffff !important; min-height: auto !important; }
-            body.printing-sheet #paperSheet { position: static !important; left: auto !important; width: 100% !important; }
-
-            /* 2) طباعة صفحة المسار كاملة */
-            body.printing-page [id$="Modal"] { display: none !important; }
-            body.printing-page .print-hide { display: none !important; }
-            body.printing-page .min-h-screen { min-height: auto !important; }
-            body.printing-page { min-height: auto !important; }
-            body.printing-page .magic-crystal-gem,
-            body.printing-page .star-colored,
-            body.printing-page .next-prayer-active { animation: none !important; }
+            .no-print {
+                display: none !important;
+            }
         }
     </style>
 </head>
@@ -260,12 +249,12 @@
         </svg>
     </div>
 
-    <div id="mainPageContent" class="relative z-10 max-w-lg mx-auto px-2 pt-1.5 flex flex-col justify-between min-h-screen">
+    <div class="relative z-10 max-w-lg mx-auto px-2 pt-1.5 flex flex-col justify-between min-h-screen">
         
         <div>
             <!-- العنوان في لافتة القوس السماوي في أعلى الصفحة مع توقيع مدرسة القبس -->
             <div class="mb-1.5 celestial-ribbon py-1 px-3 text-center relative mx-2">
-                <h1 class="text-sm sm:text-base font-black text-amber-800 drop-shadow-sm flex items-center justify-center gap-1 tracking-wide leading-tight">
+                <h1 class="text-sm sm:text-base font-black text-amber-800 drop-shadow-2xs flex items-center justify-center gap-1 tracking-wide leading-tight">
                     <span>✨</span>
                     <span>مسار نجوم الصلاة</span>
                     <span>✨</span>
@@ -276,37 +265,33 @@
             </div>
 
             <!-- شريط التنقل العلوي: اختيار الطفل في اليمين، الترتيب في المنتصف، والإعدادات في اليسار (مطابق للصورة) -->
-            <header class="flex items-center gap-1.5 mb-2 px-0.5">
+            <header class="grid grid-cols-3 items-center gap-1.5 mb-2 px-0.5">
                 <!-- يمين: قائمة منسدلة لاختيار الطفل + زر + -->
-                <div class="flex-1 min-w-0 flex items-center gap-1 bg-white/90 border-2 border-sky-300 rounded-full px-1.5 py-0.5 shadow-sm">
+                <div class="flex items-center gap-1 bg-white/90 border-2 border-sky-300 rounded-full px-1.5 py-0.5 shadow-xs">
                     <div class="relative flex-1 min-w-0">
-                        <select id="childProfileSelect" onchange="window.switchChildProfile(this.value)" title="اختر اسم الابن"
-                            class="appearance-none bg-transparent text-sky-950 font-black text-[11px] w-full pr-1 pl-6 py-1 focus:outline-none cursor-pointer truncate">
+                        <select id="childProfileSelect" onchange="window.switchChildProfile(this.value)"
+                            class="appearance-none bg-transparent text-sky-950 font-black text-[11px] w-full pr-1 pl-4 py-0.5 focus:outline-none cursor-pointer truncate">
                         </select>
-                        <span class="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sky-500 text-white border border-sky-700 flex items-center justify-center text-[10px] font-black pointer-events-none shadow-sm">▼</span>
+                        <i class="fas fa-chevron-down text-[8px] text-sky-700 absolute left-1 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     </div>
                     <button type="button" onclick="window.openAddChildModal()" title="إضافة طفل جديد"
-                        class="print-hide w-5 h-5 rounded-full bg-amber-300 hover:bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center border border-amber-500 shrink-0">
+                        class="w-5 h-5 rounded-full bg-amber-300 hover:bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center border border-amber-500 shrink-0">
                         +
                     </button>
                 </div>
 
                 <!-- وسط: زر الترتيب الذهبي -->
                 <button type="button" onclick="openLeaderboardModal()" title="ترتيب الأبطال"
-                    class="cartoon-btn shrink-0 bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 border-2 border-amber-500 py-1 px-2 rounded-full text-xs font-black flex items-center justify-center gap-1">
+                    class="cartoon-btn bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 border-2 border-amber-500 py-1 px-2 rounded-full text-xs font-black flex items-center justify-center gap-1">
                     <span>👑</span>
                     <span>الترتيب</span>
                 </button>
 
                 <!-- يسار: زر الإعدادات السماوي -->
-                <button type="button" onclick="openModal('printOptionsModal')" title="طباعة الصفحة"
-                    class="print-hide cartoon-btn shrink-0 w-8 h-8 bg-white/90 hover:bg-white border-2 border-sky-300 rounded-full text-base flex items-center justify-center">
-                    <span>🖨️</span>
-                </button>
-
                 <button type="button" onclick="openSettingsModal()" title="الإعدادات"
-                    class="print-hide cartoon-btn shrink-0 w-8 h-8 bg-white/90 hover:bg-white border-2 border-sky-300 rounded-full text-base flex items-center justify-center">
+                    class="cartoon-btn bg-white/90 hover:bg-white text-sky-950 border-2 border-sky-300 py-1 px-2 rounded-full text-xs font-black flex items-center justify-center gap-1">
                     <span>⚙️</span>
+                    <span>الإعدادات</span>
                 </button>
             </header>
 
@@ -357,6 +342,8 @@
                 <div class="flex-1 pb-2">
                     <div class="flex items-center justify-between text-[10px] font-black mb-1 px-1">
                         <span class="text-slate-700 flex items-center gap-1.5">
+                            <span>🕌 <span id="mosqueCountDisplay">0</span></span>
+                            <span>👑 <span id="crownsCountDisplay">0</span></span>
                         </span>
                         <span class="text-amber-900">محطات النجوم</span>
                     </div>
@@ -364,8 +351,8 @@
                     <div class="relative h-5 bg-white/90 rounded-full border border-amber-300 p-0.5 flex items-center">
                         <div id="progressBar" class="h-full bg-gradient-to-l from-amber-500 via-yellow-400 to-sky-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
                         <div class="absolute inset-0 flex items-center justify-between px-1 pointer-events-none">
-                            <span id="milestone-0" class="w-4 h-4 rounded-full bg-amber-300 border border-amber-600 text-[9px] flex items-center justify-center shadow-sm" title="مسبحة">📿</span>
-                            <span id="milestone-5" class="w-4 h-4 rounded-full bg-white border border-amber-300 text-[9px] flex items-center justify-center opacity-75" title="سجادة صلاة">🧎</span>
+                            <span id="milestone-0" class="w-4 h-4 rounded-full bg-amber-300 border border-amber-600 text-[9px] flex items-center justify-center shadow-2xs" title="مسبحة">📿</span>
+                            <span id="milestone-7" class="w-4 h-4 rounded-full bg-white border border-amber-300 text-[9px] flex items-center justify-center opacity-75" title="سجادة صلاة">🧎</span>
                             <span id="milestone-15" class="w-4 h-4 rounded-full bg-white border border-amber-300 text-[9px] flex items-center justify-center opacity-75" title="قرآن">📖</span>
                             <span id="milestone-25" class="w-4 h-4 rounded-full bg-white border border-amber-300 text-[9px] flex items-center justify-center opacity-75" title="مسجد">🕌</span>
                             <span id="milestone-35" class="w-4 h-4 rounded-full bg-white border border-amber-300 text-[9px] flex items-center justify-center opacity-75" title="جنة">🌴</span>
@@ -375,7 +362,7 @@
 
                 <!-- شارة المستوى المتغيرة في المنتصف السفلي: تنتقل من مسبحة -> سجادة صلاة -> قرآن -> مسجد -> جنة -->
                 <button type="button" id="levelBadgeBtn" onclick="openLevelModal()" title="مستواك الحالي في مسار الصلاة"
-                    class="magic-crystal-gem absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 w-[52px] h-[52px] flex flex-col items-center justify-center focus:outline-none">
+                    class="magic-crystal-gem absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 w-13 h-13 flex flex-col items-center justify-center focus:outline-none">
                     <div class="relative w-12 h-12 flex items-center justify-center">
                         <svg viewBox="0 0 100 100" class="w-full h-full absolute inset-0">
                             <defs>
@@ -392,7 +379,7 @@
                             📿
                         </div>
                     </div>
-                    <span id="currentLevelLabel" class="bg-amber-400 text-amber-950 border border-amber-700 text-[8.5px] font-black px-2 py-px rounded-full -mt-1.5 shadow-sm whitespace-nowrap">
+                    <span id="currentLevelLabel" class="bg-amber-400 text-amber-950 border border-amber-700 text-[8.5px] font-black px-2 py-0.2 rounded-full -mt-1.5 shadow-xs whitespace-nowrap">
                         مسبحة
                     </span>
                 </button>
@@ -407,9 +394,6 @@
         </footer>
 
     </div>
-
-    <!-- ورقة المسار للطباعة الورقية (تلوين باليد) -->
-    <div id="paperSheet" style="position:fixed; left:-9999px; top:0; width:794px; background:#ffffff; direction:rtl; font-family:'Cairo','Tajawal',sans-serif;"></div>
 
     <!-- ================= النوافذ المنبثقة (Modals) ================= -->
 
@@ -485,59 +469,54 @@
         </div>
     </div>
 
-    <!-- نافذة خيارات الطباعة -->
-    <div id="printOptionsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-        <div class="cartoon-card max-w-xs w-full p-5 text-center border-sky-400">
-            <div class="text-5xl mb-2">🖨️</div>
-            <h3 class="text-lg font-black text-slate-800 mb-3">طباعة صفحة النجوم</h3>
-            <div class="space-y-2">
-                <button type="button" onclick="closeModal('printOptionsModal'); printMainPage();" class="cartoon-btn w-full bg-amber-300 text-amber-950 font-black py-2.5 rounded-2xl border-2 border-amber-500 text-sm">
-                    🖨️ طباعة مباشرة
+    <!-- نافذة تلوين الصلاة (اختيار البيت/المسجد + بطاقة ذكر البطل) -->
+    <div id="prayerActionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="cartoon-card max-w-sm w-full p-5 text-center relative border-sky-400">
+            <button onclick="closeModal('prayerActionModal')" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+            <div id="actionPrayerIcon" class="text-5xl mb-1">🌅</div>
+            <h3 id="actionPrayerTitle" class="text-xl font-black text-slate-800 mb-1">صلاة الفجر</h3>
+            <p class="text-xs font-bold text-slate-500 mb-3">أين صليت هذه الصلاة يا بطل؟</p>
+
+            <!-- خيارات مكان الصلاة -->
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+                <button onclick="confirmPrayerLog('home')" class="cartoon-btn bg-amber-300 hover:bg-amber-400 text-amber-950 p-3 rounded-2xl border-2 border-amber-500 flex flex-col items-center">
+                    <span class="text-2xl mb-1">🏠⭐</span>
+                    <span class="text-xs font-black">صليت في البيت</span>
+                    <span class="text-[10px] font-bold opacity-80">نجمة ذهبية</span>
                 </button>
-                <button id="saveImageBtn" type="button" onclick="saveMainPageImage()" class="cartoon-btn w-full bg-sky-500 text-white font-black py-2.5 rounded-2xl border-2 border-sky-700 text-sm">
-                    📷 حفظ الصفحة كصورة
+                <button onclick="confirmPrayerLog('mosque')" class="cartoon-btn bg-emerald-400 hover:bg-emerald-500 text-emerald-950 p-3 rounded-2xl border-2 border-emerald-600 flex flex-col items-center">
+                    <span class="text-2xl mb-1">🕌✨</span>
+                    <span class="text-xs font-black">في المسجد / أول الوقت</span>
+                    <span class="text-[10px] font-bold opacity-80">نجمة متوهجة!</span>
                 </button>
-                <div class="border-t-2 border-dashed border-slate-200 pt-2 mt-1">
-                    <div class="text-xs font-black text-emerald-800 mb-1.5">📄 ورقة للتلوين باليد (بدون جوال)</div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="closeModal('printOptionsModal'); printPaperSheet();" class="cartoon-btn bg-emerald-400 text-emerald-950 font-black py-2 rounded-2xl border-2 border-emerald-600 text-xs">🖨️ طباعة الورقة</button>
-                        <button id="saveSheetBtn" type="button" onclick="savePaperSheetImage()" class="cartoon-btn bg-emerald-100 text-emerald-900 font-black py-2 rounded-2xl border-2 border-emerald-400 text-xs">📷 الورقة كصورة</button>
+            </div>
+
+            <!-- بطاقة ذِكر البطل بعد الصلاة -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 mb-3 text-center">
+                <div class="flex items-center justify-between gap-1 mb-1.5">
+                    <div class="inline-flex items-center gap-1 bg-sky-200 text-sky-900 text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                        <span>👑</span>
+                        <span>ذِكر البطل (للتاج الذهبي)</span>
                     </div>
+                    <button id="speakDhikrBtn" type="button" onclick="speakCurrentDhikr()"
+                        class="cartoon-btn bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full border border-emerald-700 flex items-center gap-1 shrink-0">
+                        <span id="speakDhikrIcon">🔊</span>
+                        <span id="speakDhikrLabel">استمع للذِّكر</span>
+                    </button>
                 </div>
-                <p class="text-[10px] font-bold text-slate-500 leading-relaxed">إذا لم تظهر الطباعة على جهازك، احفظ الصفحة كصورة ثم اطبعها من الصور أو أرسلها للطابعة.</p>
-                <button type="button" onclick="closeModal('printOptionsModal')" class="cartoon-btn w-full bg-slate-200 text-slate-700 font-black py-2 rounded-2xl border-2 border-slate-400 text-sm">إلغاء</button>
+                <p id="dhikrText" class="text-sm font-black text-slate-800 leading-relaxed mb-2.5">
+                    "أستغفر الله العظيم (٣ مرات)، اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام"
+                </p>
+                <button id="dhikrToggleBtn" onclick="togglePendingDhikr()" class="cartoon-btn w-full bg-white text-sky-800 border-2 border-sky-400 font-black text-xs py-2 rounded-xl flex items-center justify-center gap-1.5">
+                    <span id="dhikrCheckIcon">⬜</span>
+                    <span>قرأت الذِّكر! أضف لي التاج 👑</span>
+                </button>
             </div>
-        </div>
-    </div>
 
-    <!-- نافذة عرض الصورة لحفظها -->
-    <div id="imagePreviewModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[70] hidden items-center justify-center p-3">
-        <div class="cartoon-card max-w-md w-full p-3 text-center border-sky-400 max-h-[95vh] flex flex-col">
-            <div class="text-sm font-black text-slate-800 mb-1">📷 صورتك جاهزة</div>
-            <div class="text-[11px] font-extrabold text-sky-800 bg-sky-50 border border-sky-200 rounded-xl py-1.5 px-2 mb-2 leading-relaxed">
-                اضغط مطوّلاً على الصورة ثم اختر «حفظ الصورة» أو «إضافة إلى الصور»
-            </div>
-            <div class="flex-1 overflow-auto rounded-xl border-2 border-slate-200 bg-slate-50 mb-2">
-                <img id="previewImg" alt="صورة مسار نجوم الصلاة" class="w-full h-auto block select-auto" style="-webkit-touch-callout: default; user-select: auto;">
-            </div>
-            <div class="grid grid-cols-3 gap-1.5">
-                <button id="previewShareBtn" type="button" onclick="sharePreviewImage()" class="cartoon-btn bg-emerald-500 text-white font-black py-2 rounded-xl border-2 border-emerald-700 text-xs">📤 مشاركة</button>
-                <a id="previewDownloadLink" class="cartoon-btn bg-sky-500 text-white font-black py-2 rounded-xl border-2 border-sky-700 text-xs flex items-center justify-center">⬇️ تنزيل</a>
-                <button type="button" onclick="closeModal('imagePreviewModal')" class="cartoon-btn bg-slate-200 text-slate-700 font-black py-2 rounded-xl border-2 border-slate-400 text-xs">إغلاق</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة تأكيد حذف ملف الطفل -->
-    <div id="deleteChildModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-        <div class="cartoon-card max-w-xs w-full p-5 text-center border-rose-400">
-            <div class="text-5xl mb-2">🗑️</div>
-            <h3 class="text-lg font-black text-slate-800 mb-1">حذف ملف <span id="deleteChildName"></span>؟</h3>
-            <p class="text-xs font-bold text-slate-500 mb-4">ستُحذف جميع نجومه ولا يمكن استرجاعها.</p>
-            <div class="flex gap-2">
-                <button type="button" onclick="confirmDeleteChild()" class="cartoon-btn flex-1 bg-rose-500 text-white font-black py-2 rounded-2xl border-2 border-rose-700 text-sm">نعم، احذف</button>
-                <button type="button" onclick="closeModal('deleteChildModal')" class="cartoon-btn flex-1 bg-slate-200 text-slate-700 font-black py-2 rounded-2xl border-2 border-slate-400 text-sm">إلغاء</button>
-            </div>
+            <!-- زر إلغاء تلوين النجمة إذا كانت ملونة مسبقاً -->
+            <button id="removeStarBtn" onclick="removePrayerLog()" class="hidden w-full text-xs font-extrabold text-rose-500 hover:text-rose-700 py-1.5 underline">
+                إلغاء تلوين هذه النجمة
+            </button>
         </div>
     </div>
 
@@ -645,7 +624,7 @@
                 <span class="absolute top-12 left-16 text-sky-300 text-sm pointer-events-none">★</span>
 
                 <!-- المنتصف العلوي: هلال ذهبي ونجمة وسحابة بيضاء مبتسمة -->
-                <svg class="w-24 h-16 mx-auto -mt-8 mb-1 drop-shadow-sm pointer-events-none" viewBox="0 0 120 80">
+                <svg class="w-24 h-16 mx-auto -mt-8 mb-1 drop-shadow-xs pointer-events-none" viewBox="0 0 120 80">
                     <defs>
                         <linearGradient id="topMoonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#fef08a"/>
@@ -687,7 +666,7 @@
                 </div>
 
                 <!-- مستطيل اسم البطل الأبيض القابل للتعديل قبل الطباعة -->
-                <div class="max-w-xs mx-auto mb-1 bg-white rounded-2xl border-2 border-[#e2e8f0] shadow-sm px-3 py-1.5 flex items-center gap-2">
+                <div class="max-w-xs mx-auto mb-1 bg-white rounded-2xl border-2 border-[#e2e8f0] shadow-xs px-3 py-1.5 flex items-center gap-2">
                     <span class="text-xs sm:text-sm font-black text-[#1e293b] shrink-0">اسم البطل:</span>
                     <input id="certChildNameInput" type="text" oninput="syncCertName(this.value)" placeholder="اكتب اسم البطل هنا..."
                         class="w-full text-center text-base sm:text-lg font-black text-[#163a5f] bg-transparent border-b border-dashed border-slate-300 focus:border-solid focus:border-[#5a86b5] py-0.5 focus:outline-none">
@@ -722,7 +701,7 @@
                     </svg>
 
                     <!-- الوسام الدائري الأزرق ذو النجمة الذهبية -->
-                    <svg class="w-14 h-16 shrink-0 mb-1 drop-shadow-sm" viewBox="0 0 80 85">
+                    <svg class="w-14 h-16 shrink-0 mb-1 drop-shadow-xs" viewBox="0 0 80 85">
                         <polygon points="28,44 18,78 30,69 37,79 39,46" fill="#3b6998"/>
                         <polygon points="52,44 62,78 50,69 43,79 41,46" fill="#4f81b5"/>
                         <circle cx="40" cy="30" r="22" fill="#6b9ac4"/>
@@ -1060,7 +1039,6 @@
         window.applyCloudState = (cloudData) => {
             if (cloudData && Array.isArray(cloudData.children) && cloudData.children.length > 0) {
                 familyState = cloudData;
-                try { localStorage.setItem('PRAYER_STARS_V2', JSON.stringify(familyState)); } catch (e) {}
                 syncUIToActiveChild();
                 renderProfilesDropdown();
                 renderDays();
@@ -1210,16 +1188,7 @@
 
             setSpeakBtnState(true);
 
-            // أولاً: صوت الجهاز العربي إن وُجد (الأكثر ثباتاً)
-            if ('speechSynthesis' in window) {
-                const voices = window.speechSynthesis.getVoices();
-                if (voices.some(v => v.lang && v.lang.startsWith('ar'))) {
-                    fallbackSpeechSynthesis(cleanText);
-                    return;
-                }
-            }
-
-            // احتياطياً: رابط نطق صوتي عربي مباشر يعمل على جميع الهواتف حتى بدون حزمة صوت محلية
+            // استخدام رابط نطق صوتي عربي مباشر يعمل على جميع الهواتف حتى بدون حزمة صوت محلية
             const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=${encodeURIComponent(cleanText)}`;
             try {
                 dhikrAudioObj = new Audio(ttsUrl);
@@ -1234,17 +1203,11 @@
             }
         }
 
-        const STORAGE_KEY = 'PRAYER_STARS_V2';
         function loadState() {
             try {
-                let saved = null;
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (raw) saved = JSON.parse(raw);
-                } catch (e) {}
-                if (!saved && window.name && window.name.startsWith('PRAYER_STARS_V2:')) {
-                    saved = JSON.parse(window.name.replace('PRAYER_STARS_V2:', ''));
-                }
+                const saved = window.name && window.name.startsWith('PRAYER_STARS_V2:') 
+                    ? JSON.parse(window.name.replace('PRAYER_STARS_V2:', '')) 
+                    : null;
                 if (saved && Array.isArray(saved.children) && saved.children.length > 0) {
                     familyState = saved;
                 }
@@ -1274,9 +1237,6 @@
         }
 
         function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(familyState));
-            } catch (e) {}
             try {
                 window.name = 'PRAYER_STARS_V2:' + JSON.stringify(familyState);
             } catch (e) {}
@@ -1313,17 +1273,9 @@
 
         function deleteCurrentChildFromSettings() {
             if (familyState.children.length <= 1) return;
-            document.getElementById('deleteChildName').textContent = `«${getActiveChild().name}»`;
-            openModal('deleteChildModal');
-        }
-
-        function confirmDeleteChild() {
-            if (familyState.children.length <= 1) { closeModal('deleteChildModal'); return; }
             const currentId = familyState.activeChildId;
             familyState.children = familyState.children.filter(c => c.id !== currentId);
             familyState.activeChildId = familyState.children[0].id;
-            closeModal('deleteChildModal');
-            closeModal('settingsModal');
             syncUIToActiveChild();
             renderProfilesDropdown();
             renderDays();
@@ -1373,7 +1325,7 @@
             const fill = isColored ? (isMosque ? '#fbbf24' : '#fde047') : 'url(#pearlStarGrad)';
             const stroke = isColored ? '#b45309' : '#d6c3a5';
             return `
-                <div class="relative w-12 h-12 sm:w-[52px] sm:h-[52px] flex items-center justify-center">
+                <div class="relative w-12 h-12 sm:w-13 sm:h-13 flex items-center justify-center">
                     <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible drop-shadow-[0_2px_3px_rgba(0,0,0,0.12)] transition-transform duration-200 ${isColored ? 'star-colored' : ''} ${isMosque ? 'star-mosque-glow' : ''}">
                         <defs>
                             <radialGradient id="pearlStarGrad" cx="40%" cy="35%" r="65%">
@@ -1400,8 +1352,8 @@
                     <span class="absolute ${isColored ? 'bottom-2 text-[8.5px] text-amber-950' : 'inset-0 flex items-center justify-center text-[9.5px] text-stone-600'} font-black pointer-events-none leading-none tracking-tight">
                         ${prayerName}
                     </span>
-                    ${isMosque ? `<span class="absolute -top-0.5 -right-0.5 text-[9px] bg-emerald-500 text-white rounded-full w-3.5 h-3.5 flex items-center justify-center border border-white shadow-sm">🕌</span>` : ''}
-                    ${hasDhikr ? `<span class="absolute -top-0.5 -left-0.5 text-[9px] bg-amber-400 text-amber-950 rounded-full w-3.5 h-3.5 flex items-center justify-center border border-white shadow-sm">👑</span>` : ''}
+                    ${isMosque ? `<span class="absolute -top-0.5 -right-0.5 text-[9px] bg-emerald-500 text-white rounded-full w-3.5 h-3.5 flex items-center justify-center border border-white shadow-2xs">🕌</span>` : ''}
+                    ${hasDhikr ? `<span class="absolute -top-0.5 -left-0.5 text-[9px] bg-amber-400 text-amber-950 rounded-full w-3.5 h-3.5 flex items-center justify-center border border-white shadow-2xs">👑</span>` : ''}
                 </div>
             `;
         }
@@ -1425,7 +1377,7 @@
                 });
 
                 html += `
-                    <div class="relative flex items-center gap-1.5 py-0.5 px-1 rounded-2xl transition-colors ${isToday ? 'bg-white/35 backdrop-blur-sm' : ''}">
+                    <div class="relative flex items-center gap-1.5 py-0.5 px-1 rounded-2xl transition-colors ${isToday ? 'bg-white/35 backdrop-blur-2xs' : ''}">
                         ${i < 6 ? (i % 2 === 0 ? '<div class="row-connector-left"></div>' : '<div class="row-connector-right"></div>') : ''}
                         <!-- لافتة اليوم المزخرفة على اليمين كما في الصورة -->
                         <div class="w-16 shrink-0 flex items-center justify-center relative z-10">
@@ -1443,8 +1395,8 @@
                                 const key = `${actualDayIdx}_${prayer.id}`;
                                 const entry = child.completed[key];
                                 const isColored = !!entry;
-                                const isMosque = false;
-                                const hasDhikr = false;
+                                const isMosque = entry && entry.place === 'mosque';
+                                const hasDhikr = entry && entry.dhikr;
                                 return `
                                     <button onclick="openPrayerActionModal(${actualDayIdx}, '${prayer.id}')"
                                         class="relative z-10 focus:outline-none active:scale-90 transition-transform"
@@ -1464,13 +1416,33 @@
 
         // ================= التفاعل مع النجمة وتسجيل الصلاة =================
         function openPrayerActionModal(dayIdx, prayerId) {
-            // تلوين مباشر بلمسة واحدة، ولمسة أخرى تلغي التلوين
-            pendingAction = { dayIdx, prayerId, dhikrDone: false };
-            if (getActiveChild().completed[`${dayIdx}_${prayerId}`]) {
-                removePrayerLog();
+            const child = getActiveChild();
+            const prayer = PRAYERS.find(p => p.id === prayerId);
+            const key = `${dayIdx}_${prayerId}`;
+            const existing = child.completed[key];
+
+            pendingAction = {
+                dayIdx,
+                prayerId,
+                dhikrDone: existing ? !!existing.dhikr : false
+            };
+
+            document.getElementById('actionPrayerIcon').textContent = prayer.icon;
+            document.getElementById('actionPrayerTitle').textContent = `صلاة ${prayer.name} (${DAYS_AR[dayIdx]})`;
+
+            const dhikrIdx = (dayIdx + PRAYERS.findIndex(p => p.id === prayerId)) % DHIKR_CARDS.length;
+            document.getElementById('dhikrText').textContent = `"${DHIKR_CARDS[dhikrIdx]}"`;
+
+            updatePendingDhikrUI();
+
+            const removeBtn = document.getElementById('removeStarBtn');
+            if (existing) {
+                removeBtn.classList.remove('hidden');
             } else {
-                confirmPrayerLog('home');
+                removeBtn.classList.add('hidden');
             }
+
+            openModal('prayerActionModal');
         }
 
         function togglePendingDhikr() {
@@ -1531,7 +1503,7 @@
                 id: 'tasbih',
                 minStars: 0,
                 name: 'مسبحة',
-                desc: 'بداية الذكر والتسبيح (0 - 4 نجوم)',
+                desc: 'بداية الذكر والتسبيح (0 - 6 نجوم)',
                 emoji: '📿',
                 svg: `<svg class="w-7 h-7" viewBox="0 0 64 64">
                         <circle cx="32" cy="28" r="16" fill="none" stroke="#fef08a" stroke-width="5" stroke-dasharray="6 3"/>
@@ -1541,9 +1513,9 @@
             },
             {
                 id: 'rug',
-                minStars: 5,
+                minStars: 7,
                 name: 'سجادة صلاة',
-                desc: 'المحافظة على الصلاة (5 - 14 نجمة)',
+                desc: 'المحافظة على الصلاة (7 - 14 نجمة)',
                 emoji: '🧎',
                 svg: `<svg class="w-7 h-7" viewBox="0 0 64 64">
                         <rect x="18" y="10" width="28" height="44" rx="4" fill="#10b981" stroke="#fef3c7" stroke-width="2.5"/>
@@ -1622,6 +1594,8 @@
             const totalMosque = entries.filter(e => e.place === 'mosque').length;
 
             document.getElementById('starCountDisplay').textContent = totalStars;
+            document.getElementById('crownsCountDisplay').textContent = totalCrowns;
+            document.getElementById('mosqueCountDisplay').textContent = totalMosque;
 
             const pct = Math.min(100, Math.round((totalStars / 35) * 100));
             document.getElementById('progressBar').style.width = `${pct}%`;
@@ -1633,15 +1607,15 @@
             if (iconContainer) iconContainer.innerHTML = levelInfo.current.svg;
             if (labelEl) labelEl.textContent = levelInfo.current.name;
 
-            [0, 5, 15, 25, 35].forEach(m => {
+            [0, 7, 15, 25, 35].forEach(m => {
                 const el = document.getElementById(`milestone-${m}`);
                 if (!el) return;
                 if (totalStars >= m) {
                     el.classList.remove('opacity-75', 'bg-white', 'border-amber-300');
-                    el.classList.add('bg-amber-300', 'border-amber-600', 'scale-110', 'shadow-sm');
+                    el.classList.add('bg-amber-300', 'border-amber-600', 'scale-110', 'shadow-2xs');
                 } else {
                     el.classList.add('opacity-75', 'bg-white', 'border-amber-300');
-                    el.classList.remove('bg-amber-300', 'border-amber-600', 'scale-110', 'shadow-sm');
+                    el.classList.remove('bg-amber-300', 'border-amber-600', 'scale-110', 'shadow-2xs');
                 }
             });
         }
@@ -1664,15 +1638,15 @@
                 const isUnlocked = totalStars >= lvl.minStars;
                 const isCurrent = idx === levelInfo.index;
                 return `
-                    <div class="flex items-center justify-between p-2.5 rounded-2xl border-2 ${isCurrent ? 'bg-amber-50 border-amber-400 shadow-sm' : (isUnlocked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200 opacity-65')}">
+                    <div class="flex items-center justify-between p-2.5 rounded-2xl border-2 ${isCurrent ? 'bg-amber-50 border-amber-400 shadow-xs' : (isUnlocked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200 opacity-65')}">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center shrink-0 border border-sky-800 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center shrink-0 border border-sky-800 shadow-2xs">
                                 ${lvl.svg}
                             </div>
                             <div>
                                 <div class="text-xs font-black text-slate-800 flex items-center gap-1">
                                     <span>${lvl.name}</span>
-                                    ${isCurrent ? '<span class="bg-amber-400 text-amber-950 text-[9px] px-1.5 py-px rounded-full">مستواك الحالي</span>' : ''}
+                                    ${isCurrent ? '<span class="bg-amber-400 text-amber-950 text-[9px] px-1.5 py-0.2 rounded-full">مستواك الحالي</span>' : ''}
                                 </div>
                                 <div class="text-[10px] font-bold text-slate-500">${lvl.desc}</div>
                             </div>
@@ -1812,234 +1786,7 @@
         }
 
         function printCertificate() {
-            document.body.classList.remove('printing-page', 'printing-sheet');
             window.print();
-        }
-
-        function loadHtmlToImage() {
-            return new Promise((resolve, reject) => {
-                if (window.htmlToImage) return resolve(window.htmlToImage);
-                const sc = document.createElement('script');
-                sc.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';
-                sc.onload = () => window.htmlToImage ? resolve(window.htmlToImage) : reject();
-                sc.onerror = reject;
-                document.head.appendChild(sc);
-            });
-        }
-
-        async function saveMainPageImage() {
-            const btn = document.getElementById('saveImageBtn');
-            const oldLabel = btn.innerHTML;
-            btn.innerHTML = '⏳ جارٍ تجهيز الصورة...';
-            btn.disabled = true;
-            try {
-                const lib = await loadHtmlToImage();
-                closeModal('printOptionsModal');
-                await new Promise(res => setTimeout(res, 150));
-                const node = document.getElementById('mainPageContent');
-                const opts = {
-                    pixelRatio: 2,
-                    cacheBust: true,
-                    style: { background: 'linear-gradient(180deg, #8fd3f4 0%, #bce6ff 30%, #d8f1ff 70%, #a3e635 100%)', minHeight: 'auto' },
-                    filter: (el) => !(el.classList && el.classList.contains('print-hide'))
-                };
-                let dataUrl;
-                try { dataUrl = await lib.toPng(node, opts); }
-                catch (e) { dataUrl = await lib.toPng(node, { ...opts, skipFonts: true }); }
-                const childName = (getActiveChild().name || 'بطل').replace(/[\\/:*?"<>|]/g, '');
-                await shareOrDownloadImage(dataUrl, `نجوم-الصلاة-${childName}.png`);
-            } catch (e) {
-                alert('تعذّر حفظ الصورة. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.');
-            } finally {
-                btn.innerHTML = oldLabel;
-                btn.disabled = false;
-            }
-        }
-
-        function buildPaperSheet() {
-            const child = getActiveChild();
-            const startIdx = child.startDayIndex || 0;
-            const star = `<svg viewBox="0 0 100 100" width="62" height="62"><path d="M50 4 C55 4 60 22 65 26 C70 30 92 29 95 35 C98 41 80 55 79 62 C78 69 88 89 82 93 C76 97 57 84 50 84 C43 84 24 97 18 93 C12 89 22 69 21 62 C20 55 2 41 5 35 C8 29 30 30 35 26 C40 22 45 4 50 4 Z" fill="#ffffff" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/></svg>`;
-            let rows = '';
-            for (let i = 0; i < 7; i++) {
-                const d = (startIdx + i) % 7;
-                rows += `<tr>
-                    <td style="border:2px solid #7dd3fc; background:#e0f2fe; font-weight:900; font-size:18px; color:#0c4a6e; padding:6px; width:110px; text-align:center;">${DAYS_AR[d]}</td>
-                    ${PRAYERS.map(() => `<td style="border:2px solid #7dd3fc; text-align:center; padding:4px;">${star}</td>`).join('')}
-                </tr>`;
-            }
-            document.getElementById('paperSheet').innerHTML = `
-                <div style="padding:28px 30px; box-sizing:border-box;">
-                    <div style="text-align:center; border:3px solid #f59e0b; border-radius:24px; padding:10px; margin-bottom:14px; background:#fffbeb;">
-                        <div style="font-size:30px; font-weight:900; color:#92400e;">✨ مسار نجوم الصلاة ✨</div>
-                        <div style="font-size:14px; font-weight:800; color:#0c4a6e; margin-top:2px;">🏫 مدرسة القبس للصفوف (١-٤)</div>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:900; color:#1e293b; margin-bottom:12px;">
-                        <span>اسم البطل: ${child.name && !/^البطل/.test(child.name) ? child.name : '.............................'}</span>
-                        <span>الأسبوع: ......../......../........</span>
-                    </div>
-                    <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
-                        <thead><tr>
-                            <th style="border:2px solid #7dd3fc; background:#fef3c7; padding:8px; width:110px; font-size:16px; color:#92400e;">اليوم</th>
-                            ${PRAYERS.map(p => `<th style="border:2px solid #7dd3fc; background:#fef3c7; padding:8px; font-size:17px; color:#92400e;">${p.icon}<br>${p.name}</th>`).join('')}
-                        </tr></thead>
-                        <tbody>${rows}</tbody>
-                    </table>
-                    <div style="margin-top:14px; font-size:15px; font-weight:800; color:#334155; text-align:center;">⭐ لوّن النجمة بعد كل صلاة تصليها ⭐</div>
-                    <div style="display:flex; justify-content:space-between; margin-top:22px; font-size:15px; font-weight:800; color:#475569;">
-                        <span>عدد النجوم: ........ / 35</span>
-                        <span>توقيع ولي الأمر: ......................</span>
-                    </div>
-                    <div style="margin-top:16px; text-align:center; font-size:16px; font-weight:900; color:#1e293b;">♥ صلاتي نجاتي ونور حياتي ♥</div>
-                </div>`;
-        }
-
-        function printPaperSheet() {
-            buildPaperSheet();
-            document.body.classList.add('printing-sheet');
-            const cleanup = () => {
-                document.body.classList.remove('printing-sheet');
-                window.removeEventListener('afterprint', cleanup);
-            };
-            window.addEventListener('afterprint', cleanup);
-            setTimeout(() => {
-                try { window.print(); } catch (e) { cleanup(); }
-            }, 80);
-        }
-
-        function drawPaperSheetCanvas() {
-            const child = getActiveChild();
-            const startIdx = child.startDayIndex || 0;
-            const W = 1588, H = 2246;
-            const cv = document.createElement('canvas');
-            cv.width = W; cv.height = H;
-            const ctx = cv.getContext('2d');
-            const font = (size, w = 900) => `${w} ${size}px Cairo, Tajawal, Arial, sans-serif`;
-            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            const roundRect = (x, y, w, h, rad, fill, stroke, lw) => {
-                ctx.beginPath();
-                ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad);
-                ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
-                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-            };
-
-            const M = 60;
-            // العنوان
-            roundRect(M, 56, W - 2 * M, 170, 48, '#fffbeb', '#f59e0b', 6);
-            ctx.fillStyle = '#92400e'; ctx.font = font(64);
-            ctx.fillText('✨ مسار نجوم الصلاة ✨', W / 2, 118);
-            ctx.fillStyle = '#0c4a6e'; ctx.font = font(30, 800);
-            ctx.fillText('🏫 مدرسة القبس للصفوف (١-٤)', W / 2, 186);
-
-            // الاسم والأسبوع
-            const name = child.name && !/^البطل/.test(child.name) ? child.name : '................................';
-            ctx.font = font(36); ctx.fillStyle = '#1e293b';
-            ctx.textAlign = 'right'; ctx.fillText(`اسم البطل: ${name}`, W - M, 290);
-            ctx.textAlign = 'left'; ctx.fillText('الأسبوع: ......./......./.......', M, 290);
-            ctx.textAlign = 'center';
-
-            // الجدول
-            const top = 340, headH = 120, rowH = 210;
-            const dayW = 230, cellW = (W - 2 * M - dayW) / 5;
-            const colX = (c) => W - M - dayW - (c + 1) * cellW; // من اليمين لليسار
-            const starPath = new Path2D('M50 4 C55 4 60 22 65 26 C70 30 92 29 95 35 C98 41 80 55 79 62 C78 69 88 89 82 93 C76 97 57 84 50 84 C43 84 24 97 18 93 C12 89 22 69 21 62 C20 55 2 41 5 35 C8 29 30 30 35 26 C40 22 45 4 50 4 Z');
-
-            // رأس الجدول
-            ctx.fillStyle = '#fef3c7'; ctx.fillRect(M, top, W - 2 * M, headH);
-            ctx.fillStyle = '#92400e'; ctx.font = font(34);
-            ctx.fillText('اليوم', W - M - dayW / 2, top + headH / 2);
-            PRAYERS.forEach((p, c) => {
-                const cx = colX(c) + cellW / 2;
-                ctx.font = font(38); ctx.fillText(p.icon, cx, top + 38);
-                ctx.font = font(34); ctx.fillText(p.name, cx, top + 88);
-            });
-
-            for (let i = 0; i < 7; i++) {
-                const y = top + headH + i * rowH;
-                const d = (startIdx + i) % 7;
-                ctx.fillStyle = '#e0f2fe'; ctx.fillRect(W - M - dayW, y, dayW, rowH);
-                ctx.fillStyle = '#0c4a6e'; ctx.font = font(40);
-                ctx.fillText(DAYS_AR[d], W - M - dayW / 2, y + rowH / 2);
-                for (let c = 0; c < 5; c++) {
-                    const s = 1.5, sx = colX(c) + cellW / 2 - 50 * s, sy = y + rowH / 2 - 50 * s;
-                    ctx.save(); ctx.translate(sx, sy); ctx.scale(s, s);
-                    ctx.fillStyle = '#ffffff'; ctx.fill(starPath);
-                    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke(starPath);
-                    ctx.restore();
-                }
-            }
-            // خطوط الجدول
-            ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 4;
-            const tableH = headH + 7 * rowH;
-            ctx.strokeRect(M, top, W - 2 * M, tableH);
-            ctx.beginPath();
-            ctx.moveTo(W - M - dayW, top); ctx.lineTo(W - M - dayW, top + tableH);
-            for (let c = 1; c < 5; c++) { ctx.moveTo(colX(c) + cellW, top); ctx.lineTo(colX(c) + cellW, top + tableH); }
-            for (let i = 0; i <= 7; i++) { const yy = top + headH + i * rowH; ctx.moveTo(M, yy); ctx.lineTo(W - M, yy); }
-            ctx.stroke();
-
-            const after = top + tableH;
-            ctx.fillStyle = '#334155'; ctx.font = font(34, 800);
-            ctx.fillText('⭐ لوّن النجمة بعد كل صلاة تصليها ⭐', W / 2, after + 60);
-            ctx.font = font(32, 800); ctx.fillStyle = '#475569';
-            ctx.textAlign = 'right'; ctx.fillText('عدد النجوم: ........ / 35', W - M, after + 140);
-            ctx.textAlign = 'left'; ctx.fillText('توقيع ولي الأمر: ......................', M, after + 140);
-            ctx.textAlign = 'center'; ctx.fillStyle = '#1e293b'; ctx.font = font(36);
-            ctx.fillText('♥ صلاتي نجاتي ونور حياتي ♥', W / 2, after + 220);
-            return cv.toDataURL('image/png');
-        }
-
-        async function savePaperSheetImage() {
-            try {
-                if (document.fonts && document.fonts.ready) await document.fonts.ready;
-                const dataUrl = drawPaperSheetCanvas();
-                await shareOrDownloadImage(dataUrl, 'ورقة-نجوم-الصلاة.png');
-            } catch (e) {
-                alert('تعذّر تجهيز الصورة، حاول مرة أخرى.');
-            }
-        }
-
-        let previewImageData = null;
-        async function shareOrDownloadImage(dataUrl, fileName) {
-            previewImageData = { dataUrl, fileName };
-            document.getElementById('previewImg').src = dataUrl;
-            const link = document.getElementById('previewDownloadLink');
-            link.href = dataUrl;
-            link.download = fileName;
-            const shareBtn = document.getElementById('previewShareBtn');
-            shareBtn.style.display = navigator.share ? '' : 'none';
-            closeModal('printOptionsModal');
-            openModal('imagePreviewModal');
-        }
-
-        async function sharePreviewImage() {
-            if (!previewImageData) return;
-            try {
-                const blob = await (await fetch(previewImageData.dataUrl)).blob();
-                const file = new File([blob], previewImageData.fileName, { type: 'image/png' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({ files: [file], title: 'مسار نجوم الصلاة' });
-                } else {
-                    alert('المشاركة غير متاحة هنا. اضغط مطوّلاً على الصورة واحفظها.');
-                }
-            } catch (e) {}
-        }
-
-        function printMainPage() {
-            document.body.classList.add('printing-page');
-            const cleanup = () => {
-                document.body.classList.remove('printing-page');
-                window.removeEventListener('afterprint', cleanup);
-            };
-            window.addEventListener('afterprint', cleanup);
-            setTimeout(() => {
-                try { window.print(); } catch (e) { cleanup(); openModal('printOptionsModal'); }
-            }, 50);
         }
 
         function openInstallHelp() {
@@ -2059,16 +1806,9 @@
             }).sort((a, b) => b.stars - a.stars);
 
             const medals = ['🥇', '🥈', '🥉'];
-            // ترتيب متساوٍ: من لهم نفس عدد النجوم يأخذون نفس الميدالية
-            let rank = 0;
-            let prevStars = null;
-            listEl.innerHTML = sortedChildren.map((c) => {
-                if (c.stars !== prevStars) {
-                    rank++;
-                    prevStars = c.stars;
-                }
-                const rankBadge = medals[rank - 1] || `<span class="text-xs font-black text-slate-500">#${rank}</span>`;
-                const isFirst = rank === 1;
+            listEl.innerHTML = sortedChildren.map((c, idx) => {
+                const rankBadge = medals[idx] || `<span class="text-xs font-black text-slate-500">#${idx + 1}</span>`;
+                const isFirst = idx === 0;
                 return `
                     <div class="flex items-center justify-between p-3 rounded-2xl border-2 ${isFirst ? 'bg-amber-50 border-amber-400' : 'bg-slate-50 border-slate-200'}">
                         <div class="flex items-center gap-2.5">
@@ -2076,6 +1816,8 @@
                             <div>
                                 <div class="text-sm font-black text-slate-800">${c.name}</div>
                                 <div class="text-[10px] font-bold text-slate-500 flex items-center gap-2">
+                                    <span>🕌 ${c.mosque}</span>
+                                    <span>👑 ${c.crowns}</span>
                                 </div>
                             </div>
                         </div>
@@ -2103,28 +1845,28 @@
         function getDomeSVG(key) {
             // أيقونات قباب ومآذن كرتونية مستوحاة من أعلى بطاقات الصلاة في الصورة المرفقة
             const domes = {
-                Fajr: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-sm" viewBox="0 0 60 45">
+                Fajr: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-2xs" viewBox="0 0 60 45">
                     <path d="M12,42 V24 C12,10 48,10 48,24 V42 Z" fill="#3b82f6" stroke="#dbeafe" stroke-width="2.5"/>
                     <path d="M18,42 V26 C18,16 42,16 42,26 V42 Z" fill="#1d4ed8"/>
                     <path d="M33,22 A6,6 0 1 0 36,32 A5,5 0 1 1 33,22 Z" fill="#fde047"/>
                 </svg>`,
-                Dhuhr: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-sm" viewBox="0 0 60 45">
+                Dhuhr: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-2xs" viewBox="0 0 60 45">
                     <path d="M10,42 C10,16 50,16 50,42 Z" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/>
                     <line x1="30" y1="8" x2="30" y2="18" stroke="#f59e0b" stroke-width="2.5"/>
                     <circle cx="30" cy="8" r="2.5" fill="#fef08a"/>
                 </svg>`,
-                Asr: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-sm" viewBox="0 0 60 45">
+                Asr: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-2xs" viewBox="0 0 60 45">
                     <rect x="22" y="18" width="16" height="24" rx="2" fill="#fb923c" stroke="#ffedd5" stroke-width="2"/>
                     <path d="M20,18 C20,8 40,8 40,18 Z" fill="#f97316"/>
                     <circle cx="30" cy="6" r="2" fill="#fed7aa"/>
                 </svg>`,
-                Maghrib: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-sm" viewBox="0 0 60 45">
+                Maghrib: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-2xs" viewBox="0 0 60 45">
                     <rect x="12" y="24" width="36" height="18" rx="3" fill="#c084fc" stroke="#f3e8ff" stroke-width="2"/>
                     <path d="M18,24 C18,10 42,10 42,24 Z" fill="#a855f7"/>
                     <rect x="8" y="16" width="5" height="26" rx="1.5" fill="#d8b4fe"/>
                     <rect x="47" y="16" width="5" height="26" rx="1.5" fill="#d8b4fe"/>
                 </svg>`,
-                Isha: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-sm" viewBox="0 0 60 45">
+                Isha: `<svg class="w-8 h-6 mx-auto -mb-1 drop-shadow-2xs" viewBox="0 0 60 45">
                     <path d="M14,42 V24 C14,10 46,10 46,24 V42 Z" fill="#6366f1" stroke="#e0e7ff" stroke-width="2"/>
                     <circle cx="25" cy="24" r="1.2" fill="#fef08a"/>
                     <circle cx="35" cy="22" r="1.2" fill="#fef08a"/>
@@ -2189,7 +1931,7 @@
                             <div class="w-full bg-gradient-to-b from-amber-50 to-amber-100 border-2 border-amber-400 text-amber-950 rounded-2xl py-1 px-0.5 flex flex-col items-center justify-center leading-tight next-prayer-active relative">
                                 <span class="text-[9.5px] font-black">${item.name}</span>
                                 <span class="text-[8.5px] font-bold opacity-85" dir="ltr">${formatTo12Hour(todayTimings24[item.key])}</span>
-                                <span class="mt-0.5 bg-emerald-600 text-white text-[8px] font-black px-1.5 rounded-full tracking-tighter shadow-sm" dir="ltr">⏳ ${countdownStr}</span>
+                                <span class="mt-0.5 bg-emerald-600 text-white text-[8px] font-black px-1.5 rounded-full tracking-tighter shadow-2xs" dir="ltr">⏳ ${countdownStr}</span>
                             </div>
                         </div>
                     `;
@@ -2197,7 +1939,7 @@
                 return `
                     <div class="flex flex-col items-center">
                         ${getDomeSVG(item.key)}
-                        <div class="w-full ${item.bg} border-2 rounded-2xl py-1 px-0.5 flex flex-col items-center justify-center leading-tight shadow-sm">
+                        <div class="w-full ${item.bg} border-2 rounded-2xl py-1 px-0.5 flex flex-col items-center justify-center leading-tight shadow-xs">
                             <span class="text-[9.5px] font-black">${item.name}</span>
                             <span class="text-[8.5px] font-extrabold opacity-90 mt-0.5" dir="ltr">${formatTo12Hour(todayTimings24[item.key])}</span>
                         </div>
@@ -2206,93 +1948,38 @@
             }).join('');
         }
 
-        // حساب المواقيت بطريقة وزارة الأوقاف والشؤون الدينية العُمانية:
-        // الفجر 18° والعشاء 18° تحت الأفق، والعصر بالمذهب الجمهوري (ظل المثل)
-        const OMAN_METHOD_PARAMS = 'method=99&methodSettings=18,null,18&school=0&latitudeAdjustmentMethod=3';
-        const TIMINGS_CACHE_KEY = 'PRAYER_STARS_TIMINGS';
-        const COORDS_CACHE_KEY = 'PRAYER_STARS_COORDS';
-
-        function todayKeyStr() {
-            const d = new Date();
-            return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
-        }
-
-        async function fetchTimingsFor(url) {
-            const res = await fetch(url);
-            const json = await res.json();
-            if (json && json.code === 200 && json.data && json.data.timings) return json.data.timings;
-            throw new Error('bad response');
-        }
-
-        function cacheTimings(timings) {
-            try { localStorage.setItem(TIMINGS_CACHE_KEY, JSON.stringify({ date: todayKeyStr(), timings })); } catch (e) {}
-        }
-
-        async function loadTimingsByCoords(lat, lng) {
-            const timings = await fetchTimingsFor(`https://api.aladhan.com/v1/timings/${todayKeyStr()}?latitude=${lat}&longitude=${lng}&${OMAN_METHOD_PARAMS}`);
-            cacheTimings(timings);
-            renderPrayerTimes(timings);
-        }
-
-        async function loadTimingsByCityFallback() {
-            try {
-                const timings = await fetchTimingsFor(`https://api.aladhan.com/v1/timingsByCity/${todayKeyStr()}?city=Salalah&country=Oman&${OMAN_METHOD_PARAMS}`);
-                cacheTimings(timings);
-                renderPrayerTimes(timings);
-            } catch (e) {
-                if (!todayTimings24) renderPrayerTimes({ Fajr: '05:15', Dhuhr: '12:15', Asr: '15:30', Maghrib: '17:50', Isha: '19:10' });
-            }
-        }
-
         async function fetchPrayerTimes() {
-            // 1) عرض فوري لمواقيت اليوم المحفوظة (تعمل حتى بدون إنترنت)
+            const fallbackTimings = { Fajr: '05:15', Dhuhr: '12:15', Asr: '15:30', Maghrib: '17:50', Isha: '19:15' };
             try {
-                const cached = JSON.parse(localStorage.getItem(TIMINGS_CACHE_KEY) || 'null');
-                if (cached && cached.date === todayKeyStr() && cached.timings) renderPrayerTimes(cached.timings);
-            } catch (e) {}
-
-            // 2) آخر موقع معروف للجهاز
-            let savedCoords = null;
-            try { savedCoords = JSON.parse(localStorage.getItem(COORDS_CACHE_KEY) || 'null'); } catch (e) {}
-            if (savedCoords) {
-                try { await loadTimingsByCoords(savedCoords.lat, savedCoords.lng); } catch (e) {}
-            }
-
-            // 3) تحديث الموقع الدقيق الحالي
-            if (!('geolocation' in navigator)) {
-                if (!savedCoords) loadTimingsByCityFallback();
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(async (pos) => {
-                const lat = pos.coords.latitude.toFixed(4);
-                const lng = pos.coords.longitude.toFixed(4);
-                const moved = !savedCoords || Math.abs(savedCoords.lat - lat) > 0.01 || Math.abs(savedCoords.lng - lng) > 0.01;
-                try { localStorage.setItem(COORDS_CACHE_KEY, JSON.stringify({ lat: Number(lat), lng: Number(lng) })); } catch (e) {}
-                if (moved || !todayTimings24) {
-                    try { await loadTimingsByCoords(lat, lng); }
-                    catch (e) { if (!todayTimings24) loadTimingsByCityFallback(); }
+                if ('geolocation' in navigator) {
+                    navigator.geolocation.getCurrentPosition(async (pos) => {
+                        try {
+                            const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=4`);
+                            const json = await res.json();
+                            if (json && json.data && json.data.timings) {
+                                renderPrayerTimes(json.data.timings);
+                                return;
+                            }
+                        } catch (e) {}
+                        renderPrayerTimes(fallbackTimings);
+                    }, async () => {
+                        try {
+                            const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Salalah&country=Oman&method=4');
+                            const json = await res.json();
+                            if (json && json.data && json.data.timings) {
+                                renderPrayerTimes(json.data.timings);
+                                return;
+                            }
+                        } catch (e) {}
+                        renderPrayerTimes(fallbackTimings);
+                    }, { timeout: 4000 });
+                } else {
+                    renderPrayerTimes(fallbackTimings);
                 }
-            }, () => {
-                if (!savedCoords) loadTimingsByCityFallback();
-            }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30 * 60 * 1000 });
+            } catch (e) {
+                renderPrayerTimes(fallbackTimings);
+            }
         }
-
-        // تحديث المواقيت تلقائياً عند بداية يوم جديد أو عند العودة للتطبيق
-        let lastTimingsDay = todayKeyStr();
-        setInterval(() => {
-            if (todayKeyStr() !== lastTimingsDay) {
-                lastTimingsDay = todayKeyStr();
-                fetchPrayerTimes();
-                renderDays();
-            }
-        }, 60 * 1000);
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible' && todayKeyStr() !== lastTimingsDay) {
-                lastTimingsDay = todayKeyStr();
-                fetchPrayerTimes();
-                renderDays();
-            }
-        });
 
         // ================= تشغيل التطبيق عند التحميل =================
         window.onload = function() {
